@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.recruitment.modules.application.mapper.ApplicationMapper">
+
+    <select id="selectStudentApplications" resultType="com.campus.recruitment.modules.application.entity.Application">
+        SELECT a.*, p.title as positionTitle, e.company_name as enterpriseName,
+               e.logo as enterpriseLogo
+        FROM app_application a
+        JOIN pos_position p ON a.position_id = p.id
+        JOIN ent_enterprise e ON p.enterprise_id = e.id
+        WHERE a.student_id = #{studentId} AND a.deleted = 0
+        <if test="status != null">AND a.status = #{status}</if>
+        ORDER BY a.create_time DESC
+    </select>
+
+    <select id="selectEnterpriseApplications" resultType="com.campus.recruitment.modules.application.entity.Application">
+        SELECT a.*, s.student_no as studentNo, s.real_name as studentName,
+               c.name as collegeName, m.name as majorName, s.degree,
+               p.title as positionTitle
+        FROM app_application a
+        JOIN stu_student s ON a.student_id = s.id
+        JOIN sys_user u ON s.user_id = u.id
+        JOIN sys_college c ON s.college_id = c.id
+        JOIN sys_major m ON s.major_id = m.id
+        JOIN pos_position p ON a.position_id = p.id
+        WHERE p.enterprise_id = #{enterpriseId} AND a.deleted = 0
+        <if test="positionId != null">AND a.position_id = #{positionId}</if>
+        <if test="status != null">AND a.status = #{status}</if>
+        ORDER BY a.create_time DESC
+    </select>
+
+    <select id="countByStatus" resultType="java.util.Map">
+        SELECT status, COUNT(*) as count
+        FROM app_application
+        WHERE student_id = #{studentId} AND deleted = 0
+        GROUP BY status
+    </select>
+</mapper>

@@ -1,0 +1,25 @@
+package com.campus.recruitment.modules.auth.dto;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+@Schema(description = "忘记密码请求")
+public class ForgotPasswordRequest {
+    @NotBlank(message = "用户名不能为空")
+    @Schema(description = "用户名")
+    private String username;
+
+    @NotBlank(message = "验证码不能为空")
+    @Schema(description = "验证码")
+    private String verificationCode;
+
+    @NotBlank(message = "新密码不能为空")
+    @Schema(description = "新密码")
+    private String newPassword;
+
+    @NotBlank(message = "确认密码不能为空")
+    @Schema(description = "确认密码")
+    private String confirmPassword;
+}

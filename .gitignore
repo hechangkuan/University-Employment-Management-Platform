@@ -1,0 +1,48 @@
+# Java
+*.class
+*.jar
+*.war
+target/
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.classpath
+.project
+
+# Maven
+log/
+*.log.*
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Vue
+frontend/dist/
+
+# Env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Windows
+grep.exe.stackdump
+*.stackdump
+
+# Docker
+docker/volumes/
